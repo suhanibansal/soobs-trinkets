@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soob's Trinkets — Handcrafted Clay Art</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Nunito:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Nunito:ital,wght@0,300;0,400;0,600;1,300&display=swap');
+
+:root {
+  --terracotta: #A4453A;
+  --maroon: #6E1030;
+  --amber: #C8821A;
+  --forest: #1E3E0C;
+  --olive: #6B7030;
+  --cream: #F5ECD7;
+  --dark: #1a1008;
+  --light-amber: #f0c97a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--cream);
+  color: var(--dark);
+  font-family: 'Nunito', sans-serif;
+  min-height: 100vh;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='4' fill='%236E1030'/%3E%3C/svg%3E") 10 10, auto;
+}
+
+/* ===== NOISE TEXTURE OVERLAY ===== */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.5;
+}
+
+/* ===== NAVBAR ===== */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--maroon);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 48px;
+  border-bottom: 3px solid var(--amber);
+}
+
+.nav-logo {
+  font-family: 'Caveat', cursive;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--cream);
+  letter-spacing: 1px;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav-logo:hover {
+  color: var(--light-amber);
+}
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: 'Caveat', cursive;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--cream);
+  text-decoration: none;
+  position: relative;
+  transition: color 0.2s;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--amber);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--light-amber);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  width: 100%;
+}
+
+.nav-links a.active {
+  color: var(--light-amber);
+}
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+
+.hamburger span {
+  display: block;
+  width: 26px;
+  height: 2px;
+  background: var(--cream);
+  transition: all 0.3s;
+}
+
+/* ===== HERO BANNER ===== */
+.hero {
+  background: var(--forest);
+  padding: 60px 48px 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 20% 50%, rgba(200, 130, 26, 0.15) 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 50%, rgba(110, 16, 48, 0.2) 0%, transparent 60%);
+}
+
+.hero h1 {
+  font-family: 'Caveat', cursive;
+  font-size: clamp(3rem, 8vw, 6rem);
+  color: var(--cream);
+  line-height: 1;
+  position: relative;
+  z-index: 1;
+  animation: fadeDown 0.7s ease both;
+}
+
+.hero h1 span {
+  color: var(--amber);
+}
+
+.hero p {
+  font-family: 'Nunito', sans-serif;
+  font-size: 1.05rem;
+  color: rgba(245, 236, 215, 0.75);
+  margin-top: 12px;
+  font-style: italic;
+  position: relative;
+  z-index: 1;
+  animation: fadeDown 0.7s 0.15s ease both;
+}
+
+/* ===== FILTER TABS ===== */
+.filter-bar {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding: 32px 48px 20px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  font-family: 'Caveat', cursive;
+  font-size: 1.15rem;
+  font-weight: 600;
+  padding: 8px 28px;
+  border-radius: 999px;
+  border: 2px solid var(--maroon);
+  background: transparent;
+  color: var(--maroon);
+  cursor: pointer;
+  transition: all 0.25s;
+  letter-spacing: 0.5px;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background: var(--maroon);
+  color: var(--cream);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(110, 16, 48, 0.25);
+}
+
+/* ===== PRODUCT GRID ===== */
+.catalogue {
+  padding: 20px 48px 80px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 28px;
+}
+
+.product-card {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 12px rgba(30, 8, 8, 0.08);
+  animation: fadeUp 0.5s ease both;
+}
+
+.product-card:hover {
+  border-color: var(--amber);
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(30, 8, 8, 0.14);
+}
+
+.product-card.hidden {
+  display: none;
+}
+
+.product-img-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #f0ebe0;
+}
+
+.product-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.product-card:hover .product-img-wrap img {
+  transform: scale(1.06);
+}
+
+.product-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  font-family: 'Caveat', cursive;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  color: white;
+}
+
+.tag-lighter { background: var(--terracotta); }
+.tag-other { background: var(--olive); }
+
+.product-info {
+  padding: 16px 18px 20px;
+}
+
+.product-name {
+  font-family: 'Caveat', cursive;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 6px;
+}
+
+.product-desc {
+  font-size: 0.85rem;
+  color: #6b5e50;
+  line-height: 1.5;
+  margin-bottom: 14px;
+  font-style: italic;
+}
+
+.product-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.product-price {
+  font-family: 'Caveat', cursive;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--maroon);
+}
+
+.enquire-btn {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 8px;
+  background: var(--forest);
+  color: var(--cream);
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+  letter-spacing: 0.3px;
+}
+
+.enquire-btn:hover {
+  background: var(--amber);
+  color: var(--dark);
+  transform: scale(1.04);
+}
+
+/* ===== WHO IS SOOB PAGE ===== */
+.soob-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 60px 48px 80px;
+}
+
+.soob-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.soob-header h1 {
+  font-family: 'Caveat', cursive;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  color: var(--maroon);
+  line-height: 1.1;
+}
+
+.soob-header p {
+  font-size: 1rem;
+  color: #7a6550;
+  font-style: italic;
+  margin-top: 10px;
+}
+
+.soob-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+  margin-bottom: 60px;
+}
+
+.soob-grid.reverse {
+  direction: rtl;
+}
+
+.soob-grid.reverse > * {
+  direction: ltr;
+}
+
+.soob-photo {
+  border-radius: 20px;
+  overflow: hidden;
+  aspect-ratio: 3/4;
+  border: 3px solid var(--amber);
+  box-shadow: 8px 8px 0 var(--maroon);
+}
+
+.soob-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.soob-text h2 {
+  font-family: 'Caveat', cursive;
+  font-size: 2.2rem;
+  color: var(--forest);
+  margin-bottom: 14px;
+}
+
+.soob-text p {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: #4a3d2e;
+  margin-bottom: 12px;
+}
+
+.soob-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.soob-tag {
+  font-family: 'Caveat', cursive;
+  font-size: 1rem;
+  padding: 5px 16px;
+  border-radius: 999px;
+  background: var(--forest);
+  color: var(--cream);
+}
+
+.soob-tag:nth-child(2) { background: var(--maroon); }
+.soob-tag:nth-child(3) { background: var(--amber); color: var(--dark); }
+.soob-tag:nth-child(4) { background: var(--terracotta); }
+.soob-tag:nth-child(5) { background: var(--olive); }
+
+.soob-quote {
+  background: var(--maroon);
+  color: var(--cream);
+  border-radius: 20px;
+  padding: 40px 48px;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.soob-quote blockquote {
+  font-family: 'Caveat', cursive;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  line-height: 1.4;
+  color: var(--light-amber);
+}
+
+.soob-quote cite {
+  display: block;
+  margin-top: 16px;
+  font-size: 0.9rem;
+  font-style: normal;
+  color: rgba(245, 236, 215, 0.6);
+}
+
+/* ===== EVENTS PAGE ===== */
+.events-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 60px 48px 80px;
+}
+
+.events-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.events-header h1 {
+  font-family: 'Caveat', cursive;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  color: var(--maroon);
+}
+
+.events-header p {
+  font-size: 1rem;
+  color: #7a6550;
+  font-style: italic;
+  margin-top: 10px;
+}
+
+.events-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.event-card {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 24px;
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  border: 2px solid transparent;
+  transition: all 0.3s;
+  box-shadow: 0 2px 12px rgba(30,8,8,0.07);
+}
+
+.event-card:hover {
+  border-color: var(--amber);
+  transform: translateX(6px);
+}
+
+.event-date-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--maroon);
+  border-radius: 12px;
+  padding: 10px;
+  color: var(--cream);
+  text-align: center;
+  min-width: 72px;
+}
+
+.event-date-box .day {
+  font-family: 'Caveat', cursive;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.event-date-box .month {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.event-type {
+  display: inline-block;
+  font-family: 'Caveat', cursive;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 2px 12px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+  color: white;
+}
+
+.type-popup { background: var(--terracotta); }
+.type-workshop { background: var(--forest); }
+.type-exhibition { background: var(--amber); color: var(--dark); }
+
+.event-title {
+  font-family: 'Caveat', cursive;
+  font-size: 1.5rem;
+  color: var(--dark);
+  margin-bottom: 4px;
+}
+
+.event-meta {
+  font-size: 0.85rem;
+  color: #7a6550;
+  margin-bottom: 8px;
+}
+
+.event-desc {
+  font-size: 0.9rem;
+  color: #4a3d2e;
+  line-height: 1.6;
+}
+
+.no-events {
+  text-align: center;
+  padding: 60px 20px;
+  color: #a08060;
+}
+
+.no-events p {
+  font-family: 'Caveat', cursive;
+  font-size: 1.8rem;
+}
+
+.no-events small {
+  font-size: 0.95rem;
+  display: block;
+  margin-top: 8px;
+  font-style: italic;
+}
+
+/* ===== CONTACT PAGE ===== */
+.contact-page {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 60px 48px 80px;
+  text-align: center;
+}
+
+.contact-header h1 {
+  font-family: 'Caveat', cursive;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  color: var(--maroon);
+}
+
+.contact-header p {
+  font-size: 1rem;
+  color: #7a6550;
+  font-style: italic;
+  margin-top: 10px;
+  margin-bottom: 50px;
+}
+
+.contact-options {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: white;
+  border-radius: 16px;
+  padding: 24px 28px;
+  text-decoration: none;
+  border: 2px solid transparent;
+  transition: all 0.3s;
+  box-shadow: 0 2px 12px rgba(30,8,8,0.07);
+  text-align: left;
+}
+
+.contact-card:hover {
+  border-color: var(--amber);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(30,8,8,0.12);
+}
+
+.contact-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  flex-shrink: 0;
+}
+
+.icon-wa { background: #25D366; }
+.icon-ig { background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+
+.contact-card-text h3 {
+  font-family: 'Caveat', cursive;
+  font-size: 1.5rem;
+  color: var(--dark);
+  margin-bottom: 2px;
+}
+
+.contact-card-text p {
+  font-size: 0.9rem;
+  color: #7a6550;
+}
+
+.contact-note {
+  margin-top: 40px;
+  background: var(--forest);
+  color: var(--cream);
+  border-radius: 16px;
+  padding: 28px 32px;
+}
+
+.contact-note p {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  opacity: 0.85;
+}
+
+.contact-note strong {
+  font-family: 'Caveat', cursive;
+  font-size: 1.2rem;
+  display: block;
+  margin-bottom: 8px;
+  color: var(--light-amber);
+}
+
+/* ===== PAGE SECTIONS (show/hide) ===== */
+.page-section {
+  display: none;
+}
+.page-section.active {
+  display: block;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--dark);
+  color: rgba(245, 236, 215, 0.5);
+  text-align: center;
+  padding: 24px 48px;
+  font-size: 0.85rem;
+}
+
+footer span {
+  color: var(--amber);
+  font-family: 'Caveat', cursive;
+  font-size: 1rem;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  nav { padding: 14px 20px; }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--maroon);
+    flex-direction: column;
+    gap: 0;
+    border-top: 2px solid var(--amber);
+  }
+  .nav-links.open { display: flex; }
+  .nav-links a {
+    display: block;
+    padding: 14px 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .hamburger { display: flex; }
+  
+  .hero { padding: 40px 20px 30px; }
+  .catalogue { padding: 16px 20px 60px; }
+  .filter-bar { padding: 24px 20px 16px; gap: 8px; }
+  .filter-btn { font-size: 1rem; padding: 6px 18px; }
+  
+  .soob-page, .events-page, .contact-page { padding: 40px 20px 60px; }
+  .soob-grid { grid-template-columns: 1fr; gap: 28px; }
+  .soob-grid.reverse { direction: ltr; }
+  .soob-photo { aspect-ratio: 4/3; }
+  
+  .event-card { grid-template-columns: 64px 1fr; gap: 16px; }
+}
+  </style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav>
+  <a href="#" class="nav-logo" onclick="navigateTo('products'); return false;">Soob's Trinkets 🪴</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navMenu">
+    <li><a href="#" data-page="products">Products</a></li>
+    <li><a href="#" data-page="soob">Who is Soob?</a></li>
+    <li><a href="#" data-page="events">Events</a></li>
+    <li><a href="#" data-page="contact">Contact me</a></li>
+  </ul>
+</nav>
+
+
+<!-- ============================= -->
+<!-- PAGE: PRODUCTS (HOMEPAGE)     -->
+<!-- ============================= -->
+<section class="page-section" id="page-products">
+
+  <div class="hero">
+    <h1>Soob's <span>Trinkets</span></h1>
+    <p>handmade clay art — every piece is one of a kind ✦</p>
+  </div>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="lighter">Lighters & Ashtrays</button>
+    <button class="filter-btn" data-filter="other">Others</button>
+  </div>
+
+  <div class="catalogue">
+    <div class="product-grid">
+
+      <!-- Product 1 -->
+      <div class="product-card" data-category="other">
+        <div class="product-img-wrap">
+          <img src="images/product 1.png" alt="Celestial Charms Set" loading="lazy" />
+          <span class="product-tag tag-other">Other</span>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Celestial Charms Set</div>
+          <div class="product-desc">A trio of hand-sculpted clay charms — a dreamy crescent moon, a blushing star, and a tiny red flower. Sweet, small, and full of character.</div>
+          <div class="product-footer">
+            <span class="product-price">₹300</span>
+            <a href="https://wa.me/91XXXXXXXXXX?text=Hi!%20I'm%20interested%20in%20the%20Celestial%20Charms%20Set" target="_blank" class="enquire-btn">Enquire →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card" data-category="other">
+        <div class="product-img-wrap">
+          <img src="images/product 2.png" alt="Pinky Ghost" loading="lazy" />
+          <span class="product-tag tag-other">Other</span>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Pinky Ghost</div>
+          <div class="product-desc">A soft, rounded ghost figure in glossy bubblegum pink. Tiny blue eyes. Deeply unserious. Deeply lovable.</div>
+          <div class="product-footer">
+            <span class="product-price">₹350</span>
+            <a href="https://wa.me/91XXXXXXXXXX?text=Hi!%20I'm%20interested%20in%20Pinky%20Ghost" target="_blank" class="enquire-btn">Enquire →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card" data-category="lighter">
+        <div class="product-img-wrap">
+          <img src="images/product 3.png" alt="Kraken Lighter" loading="lazy" />
+          <span class="product-tag tag-lighter">Lighter</span>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Kraken Lighter</div>
+          <div class="product-desc">A deep-red octopus gripping your lighter with big glassy eyes and curling tentacles. For the ones who like their belongings to look alive.</div>
+          <div class="product-footer">
+            <span class="product-price">₹650</span>
+            <a href="https://wa.me/91XXXXXXXXXX?text=Hi!%20I'm%20interested%20in%20the%20Kraken%20Lighter" target="_blank" class="enquire-btn">Enquire →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="product-card" data-category="lighter">
+        <div class="product-img-wrap">
+          <img src="images/product 4.png" alt="Green Leaf Lighter" loading="lazy" />
+          <span class="product-tag tag-lighter">Lighter</span>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Green Leaf Lighter</div>
+          <div class="product-desc">A cheeky green figure with blunt-shaped leaves and goofy pink eyes. Says everything without saying anything.</div>
+          <div class="product-footer">
+            <span class="product-price">₹600</span>
+            <a href="https://wa.me/91XXXXXXXXXX?text=Hi!%20I'm%20interested%20in%20the%20Green%20Leaf%20Lighter" target="_blank" class="enquire-btn">Enquire →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 5 -->
+      <div class="product-card" data-category="other">
+        <div class="product-img-wrap">
+          <img src="images/product 5.png" alt="Nightmare Charms" loading="lazy" />
+          <span class="product-tag tag-other">Other</span>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Nightmare Charms</div>
+          <div class="product-desc">A blue starfish, a Jack Skellington disc, and a polka-dot ladybug — a set for the dark-cute girlies and not-so-girlies.</div>
+          <div class="product-footer">
+            <span class="product-price">₹350</span>
+            <a href="https://wa.me/91XXXXXXXXXX?text=Hi!%20I'm%20interested%20in%20the%20Nightmare%20Charms" target="_blank" class="enquire-btn">Enquire →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 6 -->
+      <div class="product-card" data-category="other">
+        <div class="product-img-wrap">
+          <img src="images/product 6.png" alt="Face Incense Holder" loading="lazy" />
+          <span class="product-tag tag-other">Other</span>
+        </div>
+        <div class="product-info">
+          <div class="product-name">The Face Incense Holder</div>
+          <div class="product-desc">A small glazed face with painted-on eyes and a blush — doubles as an incense holder. Weird. Cute. Yours.</div>
+          <div class="product-footer">
+            <span class="product-price">₹500</span>
+            <a href="https://wa.me/91XXXXXXXXXX?text=Hi!%20I'm%20interested%20in%20The%20Face%20Incense%20Holder" target="_blank" class="enquire-btn">Enquire →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 7 -->
+      <div class="product-card" data-category="lighter">
+        <div class="product-img-wrap">
+          <img src="images/product 7.png" alt="Asstray" loading="lazy" />
+          <span class="product-tag tag-lighter">Ashtray</span>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Asstray™</div>
+          <div class="product-desc">A tiny toilet-shaped ashtray (it says "ASSTRAY" on the side). Functional art. Peak humour. Soob's magnum opus.</div>
+          <div class="product-footer">
+            <span class="product-price">₹450</span>
+            <a href="https://wa.me/91XXXXXXXXXX?text=Hi!%20I'm%20interested%20in%20the%20Asstray" target="_blank" class="enquire-btn">Enquire →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 8 -->
+      <div class="product-card" data-category="lighter">
+        <div class="product-img-wrap">
+          <img src="images/product 8.png" alt="Moai Lighter" loading="lazy" />
+          <span class="product-tag tag-lighter">Lighter</span>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Moai Lighter</div>
+          <div class="product-desc">The Easter Island head — fully sculpted in deep army green clay, wrapping your lighter in absolute ancient energy. 🗿</div>
+          <div class="product-footer">
+            <span class="product-price">₹700</span>
+            <a href="https://wa.me/91XXXXXXXXXX?text=Hi!%20I'm%20interested%20in%20the%20Moai%20Lighter" target="_blank" class="enquire-btn">Enquire →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 9 -->
+      <div class="product-card" data-category="lighter">
+        <div class="product-img-wrap">
+          <img src="images/product 9.png" alt="Big Face Ashtray" loading="lazy" />
+          <span class="product-tag tag-lighter">Ashtray</span>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Big Face Ashtray</div>
+          <div class="product-desc">A large pink face ashtray with hollow eyes, a nose, and a dramatic open mouth. Broody and beautiful. Will stare at you while you use it.</div>
+          <div class="product-footer">
+            <span class="product-price">₹800</span>
+            <a href="https://wa.me/91XXXXXXXXXX?text=Hi!%20I'm%20interested%20in%20the%20Big%20Face%20Ashtray" target="_blank" class="enquire-btn">Enquire →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 10 -->
+      <div class="product-card" data-category="other">
+        <div class="product-img-wrap">
+          <img src="images/product 10.png" alt="Centipede Pendant" loading="lazy" />
+          <span class="product-tag tag-other">Other</span>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Centipede Pendant</div>
+          <div class="product-desc">A bold, multi-legged clay centipede pendant on a cord necklace. Dark, detailed, wearable. For those who find bugs beautiful (they are).</div>
+          <div class="product-footer">
+            <span class="product-price">₹550</span>
+            <a href="https://wa.me/91XXXXXXXXXX?text=Hi!%20I'm%20interested%20in%20the%20Centipede%20Pendant" target="_blank" class="enquire-btn">Enquire →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 11 -->
+      <div class="product-card" data-category="lighter">
+        <div class="product-img-wrap">
+          <img src="images/product 11.jpeg" alt="Starry Night Ashtray" loading="lazy" />
+          <span class="product-tag tag-lighter">Ashtray</span>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Starry Night Ashtray</div>
+          <div class="product-desc">Hand-painted in the swirling style of Van Gogh's Starry Night. Comes with two tiny pendant companions — a Miffy head and a red heart. Art history on your desk.</div>
+          <div class="product-footer">
+            <span class="product-price">₹900</span>
+            <a href="https://wa.me/91XXXXXXXXXX?text=Hi!%20I'm%20interested%20in%20the%20Starry%20Night%20Ashtray" target="_blank" class="enquire-btn">Enquire →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 12 -->
+      <div class="product-card" data-category="lighter">
+        <div class="product-img-wrap">
+          <img src="images/product 12.jpeg" alt="Mushroom Ashtray" loading="lazy" />
+          <span class="product-tag tag-lighter">Ashtray</span>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Mushroom Ashtray</div>
+          <div class="product-desc">Two red-capped mushrooms rise from a swirling green and teal pool — all set in a round red-spotted tray. Comes with free floating eyeballs.</div>
+          <div class="product-footer">
+            <span class="product-price">₹850</span>
+            <a href="https://wa.me/91XXXXXXXXXX?text=Hi!%20I'm%20interested%20in%20the%20Mushroom%20Ashtray" target="_blank" class="enquire-btn">Enquire →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 13 -->
+      <div class="product-card" data-category="other">
+        <div class="product-img-wrap">
+          <img src="images/product 13.jpeg" alt="Droopy Face Incense Holder" loading="lazy" />
+          <span class="product-tag tag-other">Other</span>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Droopy Face Incense Holder</div>
+          <div class="product-desc">A round, expressive face incense holder with slanted eyes and a sulky vibe — pink wash with deep maroon details. Mood in clay form.</div>
+          <div class="product-footer">
+            <span class="product-price">₹600</span>
+            <a href="https://wa.me/91XXXXXXXXXX?text=Hi!%20I'm%20interested%20in%20the%20Droopy%20Face%20Incense%20Holder" target="_blank" class="enquire-btn">Enquire →</a>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /product-grid -->
+  </div><!-- /catalogue -->
+
+</section>
+
+
+<!-- ============================= -->
+<!-- PAGE: WHO IS SOOB             -->
+<!-- ============================= -->
+<section class="page-section" id="page-soob">
+  <div class="soob-page">
+
+    <div class="soob-header">
+      <h1>Who is Soob? 🌿</h1>
+      <p>the hands behind every piece</p>
+    </div>
+
+    <div class="soob-grid">
+      <div class="soob-photo">
+        <img src="images/who is soob option 2.jpeg" alt="Soohab Kaur" />
+      </div>
+      <div class="soob-text">
+        <h2>Hello, I'm Soohab.</h2>
+        <p>But everyone calls me Soob. I'm 19, studying Design at DTU Delhi, and I've been making things out of clay since I was 15.</p>
+        <p>Four years, hundreds of pieces, and I still get excited every time I open a new block of clay. Each thing I make starts somewhere odd — a bug I found interesting, a mood I couldn't shake, a meme I loved too much.</p>
+        <div class="soob-tags">
+          <span class="soob-tag">clay artist</span>
+          <span class="soob-tag">design student</span>
+          <span class="soob-tag">bug lover</span>
+          <span class="soob-tag">nature girl</span>
+          <span class="soob-tag">DTU Delhi</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="soob-grid reverse">
+      <div class="soob-photo">
+        <img src="images/who is soob option 1.jpeg" alt="Soohab Kaur" />
+      </div>
+      <div class="soob-text">
+        <h2>The way I make things.</h2>
+        <p>I don't sketch before I sculpt. My hands just move and something shows up. It could be a face, a creature, a lighter cover that looks like a god.</p>
+        <p>Every piece goes through sculpting, drying, painting, and glazing — all by hand, all by me, usually at 2am with something playing in the background.</p>
+        <p>Nothing is mass-produced. Nothing is repeated exactly. If you have one, it's truly yours.</p>
+      </div>
+    </div>
+
+    <div class="soob-grid">
+      <div class="soob-photo">
+        <img src="images/who is soob option 3.jpeg" alt="Soohab Kaur" />
+      </div>
+      <div class="soob-text">
+        <h2>What inspires me.</h2>
+        <p>Bugs. Plants. Internet culture. Old paintings. Things that are a little bit wrong but in a funny way. I like art that makes you look twice — something sweet that's also kind of unsettling.</p>
+        <p>My work sits somewhere between cute and weird, and I think that's the best place to be.</p>
+        <p>I do pop-ups, exhibitions, and workshops too — check the Events page to see where I'll be next.</p>
+      </div>
+    </div>
+
+    <div class="soob-quote">
+      <blockquote>"I make things that feel like they have a personality. Because they do."</blockquote>
+      <cite>— Soohab Kaur, probably while covered in clay</cite>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ============================= -->
+<!-- PAGE: EVENTS                  -->
+<!-- ============================= -->
+<section class="page-section" id="page-events">
+  <div class="events-page">
+
+    <div class="events-header">
+      <h1>Events 🗓️</h1>
+      <p>pop-ups, workshops & exhibitions — catch Soob IRL</p>
+    </div>
+
+    <div class="events-list">
+
+      <!-- SAMPLE EVENT 1 — replace/update as needed -->
+      <div class="event-card">
+        <div class="event-date-box">
+          <span class="day">12</span>
+          <span class="month">May</span>
+        </div>
+        <div class="event-details">
+          <span class="event-type type-popup">Pop-Up</span>
+          <div class="event-title">Sunday Market Pop-Up</div>
+          <div class="event-meta">📍 Hauz Khas Village, New Delhi &nbsp;|&nbsp; 11am – 6pm</div>
+          <div class="event-desc">Browse the full collection in person, see new pieces before they go online, and maybe chat about bugs. Free to attend.</div>
+        </div>
+      </div>
+
+      <!-- SAMPLE EVENT 2 -->
+      <div class="event-card">
+        <div class="event-date-box">
+          <span class="day">25</span>
+          <span class="month">May</span>
+        </div>
+        <div class="event-details">
+          <span class="event-type type-workshop">Workshop</span>
+          <div class="event-title">Clay Basics Workshop</div>
+          <div class="event-meta">📍 DTU Campus, New Delhi &nbsp;|&nbsp; 3pm – 6pm</div>
+          <div class="event-desc">A beginner-friendly hands-on clay session. Learn to sculpt small figures, paint them, and take them home. Limited spots — DM to register.</div>
+        </div>
+      </div>
+
+      <!-- SAMPLE EVENT 3 -->
+      <div class="event-card">
+        <div class="event-date-box">
+          <span class="day">08</span>
+          <span class="month">Jun</span>
+        </div>
+        <div class="event-details">
+          <span class="event-type type-exhibition">Exhibition</span>
+          <div class="event-title">Student Art Exhibition — DTU</div>
+          <div class="event-meta">📍 DTU Main Gallery, New Delhi &nbsp;|&nbsp; All day</div>
+          <div class="event-desc">Soob will be exhibiting a curated selection of clay works alongside other student artists at the annual DTU Design showcase.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <p style="text-align:center; margin-top:36px; font-style:italic; color:#a08060; font-size:0.9rem;">
+      Events are updated here regularly. Follow on Instagram for last-minute announcements.
+    </p>
+
+  </div>
+</section>
+
+
+<!-- ============================= -->
+<!-- PAGE: CONTACT                 -->
+<!-- ============================= -->
+<section class="page-section" id="page-contact">
+  <div class="contact-page">
+
+    <div class="contact-header">
+      <h1>Contact me 🤍</h1>
+      <p>want to buy something? have a custom request? just want to say hi?</p>
+    </div>
+
+    <div class="contact-options">
+
+      <a href="https://wa.me/91XXXXXXXXXX" target="_blank" class="contact-card">
+        <div class="contact-icon icon-wa">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </div>
+        <div class="contact-card-text">
+          <h3>WhatsApp</h3>
+          <p>Message to buy, ask about a piece, or request something custom</p>
+        </div>
+      </a>
+
+      <a href="https://instagram.com/XXXXXXXX" target="_blank" class="contact-card">
+        <div class="contact-icon icon-ig">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </div>
+        <div class="contact-card-text">
+          <h3>Instagram</h3>
+          <p>See the latest pieces, event announcements, and behind-the-scenes</p>
+        </div>
+      </a>
+
+    </div>
+
+    <div class="contact-note">
+      <strong>How buying works 🛒</strong>
+      <p>This website is a catalogue — browse here, then reach out via WhatsApp or Instagram to purchase. Soob will confirm availability, share payment details, and arrange pickup or delivery. Every piece is handmade, so once it's gone, it's gone!</p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <p>made with love & clay by <span>Soob</span> · all pieces handcrafted in Delhi 🌿</p>
+</footer>
+
+
+<script>
+// ===== NAVIGATION =====
+const navLinks = document.querySelectorAll('.nav-links a');
+const pageSections = document.querySelectorAll('.page-section');
+const hamburger = document.getElementById('hamburger');
+const navMenu = document.getElementById('navMenu');
+
+function navigateTo(page) {
+  pageSections.forEach(s => s.classList.remove('active'));
+  navLinks.forEach(a => a.classList.remove('active'));
+
+  const target = document.getElementById('page-' + page);
+  if (target) target.classList.add('active');
+
+  const activeLink = document.querySelector(`.nav-links a[data-page="${page}"]`);
+  if (activeLink) activeLink.classList.add('active');
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  navMenu.classList.remove('open');
+}
+
+navLinks.forEach(link => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    navigateTo(link.dataset.page);
+  });
+});
+
+hamburger.addEventListener('click', () => {
+  navMenu.classList.toggle('open');
+});
+
+// ===== PRODUCT FILTER =====
+const filterBtns = document.querySelectorAll('.filter-btn');
+const productCards = document.querySelectorAll('.product-card');
+
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    const filter = btn.dataset.filter;
+
+    productCards.forEach((card, i) => {
+      const cat = card.dataset.category;
+      const show = filter === 'all' || cat === filter;
+      card.classList.toggle('hidden', !show);
+      if (show) {
+        card.style.animationDelay = `${(i % 10) * 0.05}s`;
+      }
+    });
+  });
+});
+
+// Start on products page
+navigateTo('products');
+</script>
+</body>
+</html>
